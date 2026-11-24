@@ -1,0 +1,62 @@
+All validation checks passed.
+============================================================
+MP004 - DATA CLEANING REPORT
+============================================================
+
+Original shape: (1000, 12)
+Cleaned shape: (1000, 11)
+
+Original missing values:
+record_id                 0
+date                      0
+pm25_today                0
+wind_kmph                 0
+humidity_pct              0
+temp_c                    0
+traffic_index             0
+stubble_fires             0
+day_type                  0
+station_zone              0
+pm25_measured_next_day    0
+pm25_next_day             0
+dtype: int64
+
+Cleaned missing values:
+record_id          0
+date               0
+pm25_today         0
+wind_kmph          0
+humidity_pct       0
+temp_c             0
+traffic_index     47
+stubble_fires    124
+day_type           0
+station_zone       0
+pm25_next_day      0
+dtype: int64
+
+Original day type categories:
+17
+
+Cleaned day type categories:
+3
+
+Final category distribution:
+day_type
+festival    434
+weekday     402
+weekend     164
+Name: count, dtype: int64
+
+Corrected wind speed statistics:
+              min       mean   max
+station_zone                      
+Central       0.3  15.465495  29.9
+Industrial    0.2  15.488764  30.0
+Residential   0.1  15.512387  30.0
+
+Duplicate rows: 0
+
+Dataset saved: /home/aradhya/tf-gpu/G238_MP004/data/processed/cleaned_train.csv
+
+DATA CLEANING COMPLETED SUCCESSFULLY
