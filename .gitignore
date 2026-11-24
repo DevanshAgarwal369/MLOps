@@ -25,6 +25,10 @@ data/raw/later.csv
 # Secrets
 .env
 
+# MLflow local artifacts
+mlruns/
+mlartifacts/
+
 # System files
 Thumbs.db
 .DS_Store

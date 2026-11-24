@@ -38,10 +38,10 @@ data_issues:
     true_levels: 3
 
 tracking:
-  experiment_name: null
-  best_run_id: null
-  registered_model_name: null
-  champion_version: null
+  experiment_name: mp004_pm25_prediction
+  best_run_id: 0396dd0c1ef94091b1ca0fcd7eb54b7e
+  registered_model_name: mp004_pm25_model
+  champion_version: 1
 
 monitoring:
   psi:
