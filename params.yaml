@@ -1,0 +1,41 @@
+data:
+  raw_train_path: "data/raw/train.csv"
+  cleaned_train_path: "data/processed/cleaned_train.csv"
+  holdout_features_path: "data/raw/holdout_features.csv"
+  holdout_predictions_path: "predictions/holdout_predictions.csv"
+  model_output_path: "models/model.joblib"
+  findings_path: "reports/findings.yaml"
+
+features:
+  numeric:
+    - pm25_today
+    - wind_kmph
+    - humidity_pct
+    - temp_c
+    - traffic_index
+    - stubble_fires
+  categorical:
+    - day_type
+    - station_zone
+  target: pm25_next_day
+
+mlflow:
+  tracking_uri: "sqlite:///mlflow.db"
+  experiment_name: "mp004_pm25_prediction"
+  registered_model_name: "mp004_pm25_model"
+  model_alias: "champion"
+
+training:
+  test_size: 0.2
+  random_state: 42
+
+models:
+  ridge:
+    alpha: 1.0
+  random_forest:
+    n_estimators: 100
+    random_state: 42
+  gradient_boosting:
+    n_estimators: 100
+    random_state: 42
+

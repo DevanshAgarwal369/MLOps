@@ -1,0 +1,242 @@
+============================================================
+MP004 - AIR QUALITY DATA QUALITY REPORT
+============================================================
+Train shape: (1000, 12)
+Later shape: (300, 12)
+Holdout shape: (250, 10)
+
+Missing values:
+record_id                 0
+date                      0
+pm25_today                0
+wind_kmph                 0
+humidity_pct              0
+temp_c                    0
+traffic_index             0
+stubble_fires             0
+day_type                  0
+station_zone              0
+pm25_measured_next_day    0
+pm25_next_day             0
+dtype: int64
+
+1. DATA LEAKAGE
+Suspected leaking columns: {'pm25_measured_next_day'}
+pm25_next_day             1.000000
+pm25_measured_next_day    0.998661
+pm25_today                0.368429
+stubble_fires             0.129686
+humidity_pct              0.064068
+traffic_index            -0.029832
+wind_kmph                -0.177029
+temp_c                   -0.728536
+Name: pm25_next_day, dtype: float64
+
+2. UNIT MIXUP
+
+Column: pm25_today
+Train statistics:
+               min        mean  median    max
+station_zone                                 
+Central       15.1  157.874121  159.60  298.2
+Industrial    15.1  152.001966  147.65  299.6
+Residential   17.2  162.938066  165.80  299.4
+Reference statistics:
+               min        mean  median    max
+station_zone                                 
+Central       15.4  163.778495  166.50  296.5
+Industrial    16.1  160.741441  176.20  299.1
+Residential   15.7  154.630208  154.05  297.2
+Median ratios:
+station_zone
+Central        0.958559
+Industrial     0.837968
+Residential    1.076274
+Name: median, dtype: float64
+
+Column: wind_kmph
+Train statistics:
+                min          mean   median      max
+station_zone                                       
+Central         0.3     15.465495     15.4     29.9
+Industrial      0.2     15.488764     15.6     30.0
+Residential   100.0  15512.386707  16100.0  30000.0
+Reference statistics:
+              min       mean  median   max
+station_zone                              
+Central       0.0  15.034409   15.30  29.9
+Industrial    0.1  16.014414   16.00  29.9
+Residential   0.8  15.085417   14.75  29.7
+Median ratios:
+station_zone
+Central           1.006536
+Industrial        0.975000
+Residential    1091.525424
+Name: median, dtype: float64
+
+Column: humidity_pct
+Train statistics:
+              min       mean  median  max
+station_zone                             
+Central        20  57.920128    57.0   95
+Industrial     20  57.258427    58.0   95
+Residential    20  57.794562    58.0   95
+Reference statistics:
+              min       mean  median  max
+station_zone                             
+Central        20  57.655914    60.0   93
+Industrial     21  57.153153    57.0   94
+Residential    22  55.552083    55.0   93
+Median ratios:
+station_zone
+Central        0.950000
+Industrial     1.017544
+Residential    1.054545
+Name: median, dtype: float64
+
+Column: temp_c
+Train statistics:
+              min       mean  median   max
+station_zone                              
+Central       5.0  22.930671   21.50  41.7
+Industrial    5.0  23.320506   24.35  41.8
+Residential   5.1  23.110272   23.20  41.9
+Reference statistics:
+               min       mean  median   max
+station_zone                               
+Central       23.0  42.452688    43.3  59.5
+Industrial    23.5  41.941441    43.4  59.5
+Residential   24.0  41.697917    41.3  59.7
+Median ratios:
+station_zone
+Central        0.496536
+Industrial     0.561060
+Residential    0.561743
+Name: median, dtype: float64
+
+Column: traffic_index
+Train statistics:
+              min        mean  median  max
+station_zone                              
+Central        10   95.239617    57.0  999
+Industrial     10   90.280899    56.0  999
+Residential    10  113.365559    60.0  999
+Reference statistics:
+              min       mean  median  max
+station_zone                             
+Central        11  51.838710    51.0   99
+Industrial     10  55.738739    58.0   99
+Residential    12  52.885417    50.5   96
+Median ratios:
+station_zone
+Central        1.117647
+Industrial     0.965517
+Residential    1.188119
+Name: median, dtype: float64
+
+Column: stubble_fires
+Train statistics:
+              min        mean  median  max
+station_zone                              
+Central         1  172.370607   143.0  398
+Industrial      1  181.061798   151.5  397
+Residential     1  190.694864   186.0  399
+Reference statistics:
+              min        mean  median  max
+station_zone                              
+Central        12  190.698925   194.0  400
+Industrial      8  216.486486   236.0  398
+Residential     4  206.364583   205.0  400
+Median ratios:
+station_zone
+Central        0.737113
+Industrial     0.641949
+Residential    0.907317
+Name: median, dtype: float64
+
+3. SENTINEL VALUES
+Column: traffic_index
+Suspicious value: 999
+Count: 47
+
+4. DUPLICATE ROWS
+Present: False
+Duplicate count: 0
+
+5. STUCK SENSOR
+Column: stubble_fires
+Stuck value: 70
+Start date: 2026-03-22
+End date: 2026-04-13
+Affected days: 23
+Affected rows: 124
+
+6. TARGET TYPOS
+Target statistics:
+count    1000.000000
+mean      170.411000
+std        47.601761
+min        43.900000
+25%       135.475000
+50%       171.700000
+75%       205.550000
+max       291.700000
+Name: pm25_next_day, dtype: float64
+
+Largest target values:
+89     291.7
+488    288.8
+124    287.9
+494    284.3
+598    279.6
+384    278.6
+699    273.6
+897    273.5
+944    273.4
+875    273.3
+80     269.1
+890    268.1
+799    267.7
+335    266.9
+798    266.1
+134    266.0
+322    265.8
+201    263.6
+815    261.5
+522    261.3
+Name: pm25_next_day, dtype: float64
+
+Reference target statistics:
+count    300.000000
+mean     109.552000
+std       58.534088
+min        0.000000
+25%       71.625000
+50%      106.650000
+75%      148.425000
+max      272.900000
+Name: pm25_next_day, dtype: float64
+
+Screening threshold: 818.6999999999999
+Suspicious target count: 0
+No extreme target typo candidates detected.
+
+7. SPELLING VARIANTS
+
+Column: day_type
+Present: True
+Train unique levels: 17
+True levels: 3
+Correct categories: ['festival', 'weekday', 'weekend']
+Spelling variants: [' festival', ' weekday', ' weekend', 'FESTIVAL', 'Festival', 'WEEKDAY', 'WEEKEND', 'Weekday', 'Weekend', 'fes.', 'festival ', 'wee.', 'weekday ', 'weekend ']
+
+Column: station_zone
+Present: False
+Train unique levels: 3
+True levels: 3
+Correct categories: ['Central', 'Industrial', 'Residential']
+Spelling variants: []
+
+============================================================
+ALL SEVEN DATA CHECKS COMPLETED
+============================================================
