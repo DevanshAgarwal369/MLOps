@@ -33,3 +33,14 @@ mlartifacts/
 Thumbs.db
 .DS_Store
 *:Zone.Identifier
+.venv312/
+
+# Local MLflow databases and temporary artifacts
+mlflow_local.db
+mlflow_backup_*.db
+mlruns_local/
+mlartifacts_local/
+
+# Local model backups and candidates
+models/model_v1_backup.joblib
+models/model_v2_candidate.joblib
