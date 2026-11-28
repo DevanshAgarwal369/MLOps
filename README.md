@@ -27,13 +27,13 @@ an end-to-end MLOps pipeline.
 - [x] Data Cleaning
 - [x] DVC Data Versioning
 - [x] Data Cleaning Tests
-- [ ] Model Training
-- [ ] MLflow Experiment Tracking
-- [ ] FastAPI
-- [ ] Docker
-- [ ] CI/CD
-- [ ] Kubernetes
-- [ ] Drift Monitoring and Retraining
+- [x] Model Training
+- [x] MLflow Experiment Tracking
+- [x] FastAPI
+- [x] Docker
+- [x] CI/CD
+- [x] Kubernetes
+- [x] Drift Monitoring and Retraining
 
 ## Cleaned Dataset
 
