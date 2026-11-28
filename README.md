@@ -45,7 +45,4 @@ an end-to-end MLOps pipeline.
 
 ## Dataset Management
 
-Raw datasets are tracked using DVC and excluded
-from Git. Team members must restore the original
-datasets locally because a shared DVC remote has
-not yet been configured.
+Raw datasets are tracked using DVC and excluded from Git. The shared Google Drive DVC remote is configured as the default remote. Team members can restore the original datasets locally using `dvc pull`.
